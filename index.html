@@ -2,32 +2,28 @@
 <html lang="en">
   <head>
 
- <meta name="monetag" content="987acecc30cb2988fe63ff052c2c184d">
-
 <script>
 (function () {
-  const STORAGE_KEY = 'monetag_cap_until';
-  const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours per user/browser
+  const WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+  const MAX_LOADS = 2;              // Max 2 script loads per 15 min (< 3 ads)
+  const KEY = 'monetag_15m_log';
   const now = Date.now();
 
-  const blockedUntil = Number(localStorage.getItem(STORAGE_KEY) || 0);
-  if (now < blockedUntil) {
-    return; // User already saw ads within the cap window
-  }
+  let timestamps = [];
+  try {
+    timestamps = JSON.parse(localStorage.getItem(KEY) || '[]')
+      .filter(ts => now - ts < WINDOW_MS);
+  } catch (e) {}
 
-  localStorage.setItem(STORAGE_KEY, String(now + COOLDOWN_MS));
+  if (timestamps.length >= MAX_LOADS) return;
 
-  const zones = [
-    { zone: '12443384', src: 'https://nap5k.com/tag.min.js' },
-    { zone: '12443459', src: 'https://al5sm.com/tag.min.js' }
-  ];
+  timestamps.push(now);
+  localStorage.setItem(KEY, JSON.stringify(timestamps));
 
-  zones.forEach(function (item) {
-    const s = document.createElement('script');
-    s.dataset.zone = item.zone;
-    s.src = item.src;
-    (document.documentElement || document.body).appendChild(s);
-  });
+  const s = document.createElement('script');
+  s.dataset.zone = 'YOUR_NEW_ZONE_ID';
+  s.src = 'YOUR_NEW_ZONE_SRC';
+  (document.documentElement || document.body).appendChild(s);
 })();
 </script>
     
