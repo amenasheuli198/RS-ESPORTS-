@@ -2,12 +2,34 @@
 <html lang="en">
   <head>
 
-    <meta name="monetag" content="987acecc30cb2988fe63ff052c2c184d">
+ <meta name="monetag" content="987acecc30cb2988fe63ff052c2c184d">
 
-<script>(function(s){s.dataset.zone='12443384',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>
+(function () {
+  const STORAGE_KEY = 'monetag_cap_until';
+  const COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours per user/browser
+  const now = Date.now();
 
-    <script>(function(s){s.dataset.zone='12443459',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  const blockedUntil = Number(localStorage.getItem(STORAGE_KEY) || 0);
+  if (now < blockedUntil) {
+    return; // User already saw ads within the cap window
+  }
 
+  localStorage.setItem(STORAGE_KEY, String(now + COOLDOWN_MS));
+
+  const zones = [
+    { zone: '12443384', src: 'https://nap5k.com/tag.min.js' },
+    { zone: '12443459', src: 'https://al5sm.com/tag.min.js' }
+  ];
+
+  zones.forEach(function (item) {
+    const s = document.createElement('script');
+    s.dataset.zone = item.zone;
+    s.src = item.src;
+    (document.documentElement || document.body).appendChild(s);
+  });
+})();
+</script>
     
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
