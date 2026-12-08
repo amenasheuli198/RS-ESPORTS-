@@ -2,28 +2,32 @@
 <html lang="en">
   <head>
 
+<meta name="monetag" content="987acecc30cb2988fe63ff052c2c184d">
+
 <script>
 (function () {
-  const WINDOW_MS = 15 * 60 * 1000; // 15 minutes
-  const MAX_LOADS = 2;              // Max 2 script loads per 15 min (< 3 ads)
-  const KEY = 'monetag_15m_log';
+  const WINDOW_MS = 15 * 60 * 1000; // 15-minute rolling window
+  const MAX_LOADS = 2;              // Max 2 script injections per 15 minutes (< 3 ads)
+  const STORAGE_KEY = 'monetag_ipp_12450016';
   const now = Date.now();
 
   let timestamps = [];
   try {
-    timestamps = JSON.parse(localStorage.getItem(KEY) || '[]')
-      .filter(ts => now - ts < WINDOW_MS);
+    timestamps = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
+      .filter(function (ts) { return now - ts < WINDOW_MS; });
   } catch (e) {}
 
-  if (timestamps.length >= MAX_LOADS) return;
+  if (timestamps.length >= MAX_LOADS) {
+    return;
+  }
 
   timestamps.push(now);
-  localStorage.setItem(KEY, JSON.stringify(timestamps));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(timestamps));
 
   const s = document.createElement('script');
-  s.dataset.zone = 'YOUR_NEW_ZONE_ID';
-  s.src = 'YOUR_NEW_ZONE_SRC';
-  (document.documentElement || document.body).appendChild(s);
+  s.dataset.zone = '12450016';
+  s.src = 'https://nap5k.com/tag.min.js';
+  ([document.documentElement, document.body].filter(Boolean).pop()).appendChild(s);
 })();
 </script>
     
